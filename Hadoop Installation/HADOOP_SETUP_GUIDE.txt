@@ -1,0 +1,124 @@
+================================================================
+BDA PRACTICAL - HADOOP SETUP & HDFS COMMANDS (UBUNTU)
+=====================================================
+
+Platform: Ubuntu/Linux
+Requirement: Hadoop already installed
+
+## STEP 1: START HADOOP SERVICES
+
+
+start-all.sh
+
+## STEP 2: VERIFY HADOOP SERVICES
+
+Run:
+jps
+
+Expected Processes:
+NameNode
+DataNode
+SecondaryNameNode
+ResourceManager
+NodeManager
+
+
+## STEP 3: OPEN HADOOP WEB UI
+
+Open browser and go to:
+
+http://localhost:9870
+
+## STEP 4: HDFS PRACTICAL COMMANDS
+
+Create HDFS directories:
+
+hdfs dfs -mkdir /user
+hdfs dfs -mkdir /user/test
+
+Create local sample file:
+
+echo "Hello Hadoop" > sample.txt
+
+Upload file to HDFS:
+
+hdfs dfs -put sample.txt /user/test/
+
+List files in HDFS:
+
+hdfs dfs -ls /user/test/
+
+Expected Output:
+
+Found 1 items
+-rw-r--r--   1 username supergroup   13  2026-xx-xx /user/test/sample.txt
+
+
+Read file from HDFS:
+
+hdfs dfs -cat /user/test/sample.txt
+
+Expected Output:
+Hello Hadoop
+
+---
+Practical is over
+
+## EXTRA USEFUL COMMANDS
+
+Check all HDFS files:
+
+```
+hdfs dfs -ls /
+```
+
+---
+
+Delete file from HDFS:
+
+```
+hdfs dfs -rm /user/test/sample.txt
+```
+
+---
+
+Delete directory from HDFS:
+
+```
+hdfs dfs -rm -r /user/test
+```
+
+---
+
+Download file from HDFS to local system:
+
+```
+hdfs dfs -get /user/test/sample.txt
+```
+
+---
+
+## STOP HADOOP SERVICES
+
+Go to Hadoop sbin directory:
+
+```
+stop-all.sh
+```
+
+---
+
+## NOTE
+
+If ~/hadoop does not work, use your actual Hadoop installation path.
+
+Example:
+
+```
+cd /usr/local/hadoop/sbin
+```
+
+================================================================
+END OF PRACTICAL
+================
+

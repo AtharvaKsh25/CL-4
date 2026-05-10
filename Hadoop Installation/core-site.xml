@@ -1,0 +1,10 @@
+<configuration>
+  <property>
+    <name>hadoop.tmp.dir</name>
+    <value>C:/hadoop/hadoop-3.4.2/tmp</value>
+  </property>
+  <property>
+    <name>fs.defaultFS</name>
+    <value>hdfs://localhost:9000</value>
+  </property>
+</configuration>
